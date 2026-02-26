@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Lección 5 – Factorización de Binomios y Trinomios | Colegio Escolaris</title>
+    <meta name="description"
+        content="Guía didáctica interactiva de Matemáticas - Lección 5: Factorización de Binomios y Trinomios para Tercero Básico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        :root {
+            --naranja: #db6015;
+            --amarillo: #f7be00;
+            --azul: #244b5a;
+            --rojo: #993921;
+            --bg: #f0f8ff;
+            --blanco: #fff;
+            --sombra: 0 8px 32px rgba(36, 75, 90, .12);
+            --verde: #2d8659
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg);
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw
+        }
+
+        .pres {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 80px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .5s, transform .5s;
+            transform: translateX(60px);
+            overflow-y: auto
+        }
+
+        .slide::before,
+        .slide::after {
+            content: '';
+            flex: 1 0 0px;
+            min-height: 10px
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(0)
+        }
+
+        .slide.exit-left {
+            opacity: 0;
+            transform: translateX(-60px)
+        }
+
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            background: var(--azul);
+            color: #fff;
+            border: none;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
+            transition: all .3s
+        }
+
+        .nav-arrow:hover {
+            background: var(--naranja);
+            transform: translateY(-50%) scale(1.12)
+        }
+
+        .nav-arrow:active {
+            transform: translateY(-50%) scale(.95)
+        }
+
+        .nav-left {
+            left: 18px
+        }
+
+        .nav-right {
+            right: 18px
+        }
+
+        .nav-arrow:disabled {
+            opacity: .3;
+            cursor: default;
+            transform: translateY(-50%)
+        }
+
+        .nav-arrow:disabled:hover {
+            background: var(--azul);
+            transform: translateY(-50%)
+        }
+
+        .progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--naranja), var(--amarillo));
+            transition: width .4s;
+            z-index: 100;
+            border-radius: 0 3px 0 0
+        }
+
+        .slide-num {
+            position: fixed;
+            bottom: 14px;
+            right: 24px;
+            font-size: 13px;
+            color: var(--azul);
+            opacity: .7;
+            z-index: 100
+        }
+
+        h1 {
+            font-size: 2.4em;
+            font-weight: 700;
+            color: var(--azul);
+            margin-bottom: 16px;
+            text-align: center;
+            line-height: 1.2
+        }
+
+        h2 {
+            font-size: 1.7em;
+            font-weight: 700;
+            color: var(--azul);
+            margin-bottom: 14px;
+            text-align: center
+        }
+
+        h3 {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--naranja);
+            margin-bottom: 10px
+        }
+
+        p,
+        .desc {
+            font-size: 1.1em;
+            color: #333;
+            text-align: center;
+            line-height: 1.6;
+            max-width: 700px
+        }
+
+        .card {
+            background: var(--blanco);
+            border-radius: 20px;
+            padding: 36px 40px;
+            box-shadow: var(--sombra);
+            max-width: 780px;
+            width: 100%
+        }
+
+        .hl-orange {
+            background: linear-gradient(135deg, var(--naranja), var(--rojo));
+            color: #fff;
+            padding: 18px 32px;
+            border-radius: 14px;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-align: center;
+            margin: 16px auto;
+            max-width: 600px;
+            box-shadow: 0 4px 20px rgba(219, 96, 21, .3)
+        }
+
+        .hl-blue {
+            background: linear-gradient(135deg, var(--azul), #1a6b8a);
+            color: #fff;
+            padding: 18px 32px;
+            border-radius: 14px;
+            font-size: 1.3em;
+            font-weight: 700;
+            text-align: center;
+            margin: 16px auto;
+            max-width: 600px
+        }
+
+        .obj-list {
+            list-style: none;
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto
+        }
+
+        .obj-list li {
+            padding: 12px 18px;
+            margin: 8px 0;
+            background: var(--bg);
+            border-left: 5px solid var(--naranja);
+            border-radius: 0 12px 12px 0;
+            font-size: 1.05em;
+            color: var(--azul);
+            transition: transform .2s
+        }
+
+        .obj-list li:hover {
+            transform: translateX(6px)
+        }
+
+        .emoji-big {
+            font-size: 3em;
+            margin-bottom: 12px;
+            display: block;
+            text-align: center
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--amarillo);
+            color: var(--azul);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: .85em;
+            font-weight: 700;
+            margin-bottom: 8px
+        }
+
+        .formula-box {
+            background: var(--bg);
+            border: 3px solid var(--amarillo);
+            border-radius: 16px;
+            padding: 24px 32px;
+            text-align: center;
+            margin: 16px auto;
+            max-width: 560px;
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--azul)
+        }
+
+        .step-box {
+            background: var(--blanco);
+            border-left: 5px solid var(--naranja);
+            border-radius: 0 14px 14px 0;
+            padding: 12px 20px;
+            margin: 8px auto;
+            max-width: 600px;
+            text-align: left;
+            font-size: 1.05em
+        }
+
+        .step-box .step-num {
+            display: inline-block;
+            background: var(--naranja);
+            color: #fff;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            text-align: center;
+            line-height: 28px;
+            font-weight: 700;
+            margin-right: 10px;
+            font-size: .9em
+        }
+
+        .qbox {
+            max-width: 650px;
+            width: 100%
+        }
+
+        .q-item {
+            margin-bottom: 20px;
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 14px
+        }
+
+        .q-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: var(--azul);
+            margin-bottom: 12px;
+            text-align: center
+        }
+
+        .q-opts {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .q-btn {
+            background: var(--blanco);
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            padding: 12px 18px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all .3s;
+            text-align: left;
+            font-family: inherit
+        }
+
+        .q-btn:hover:not(:disabled) {
+            border-color: var(--naranja);
+            background: #fff8f0
+        }
+
+        .q-btn.ok {
+            background: #e6f9ee;
+            border-color: #2d8659;
+            color: #2d8659;
+            font-weight: 600
+        }
+
+        .q-btn.no {
+            background: #fde8e8;
+            border-color: var(--rojo);
+            color: var(--rojo)
+        }
+
+        .q-fb {
+            margin-top: 10px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: .95em;
+            display: none;
+            text-align: center
+        }
+
+        .q-fb.show {
+            display: block
+        }
+
+        .q-fb.good {
+            background: #e6f9ee;
+            color: #1a6b3a;
+            border: 1px solid #b2e4c8
+        }
+
+        .q-fb.bad {
+            background: #fde8e8;
+            color: var(--rojo);
+            border: 1px solid #f5c2c2
+        }
+
+        .retry {
+            display: none;
+            margin: 10px auto 0;
+            padding: 8px 24px;
+            background: var(--naranja);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: .95em;
+            font-weight: 600;
+            font-family: inherit
+        }
+
+        .retry:hover {
+            background: var(--rojo)
+        }
+
+        .g-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            max-width: 700px;
+            margin: 10px auto
+        }
+
+        .g-card {
+            background: var(--blanco);
+            border: 2px solid #e0e0e0;
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+            transition: all .3s
+        }
+
+        .g-card:hover {
+            border-color: var(--amarillo);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, .08)
+        }
+
+        .g-card .g-visual {
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            font-size: 1.15em;
+            font-weight: 700;
+            color: var(--azul)
+        }
+
+        .g-opts {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            flex-wrap: wrap
+        }
+
+        .g-opts button {
+            padding: 6px 12px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            background: #fff;
+            cursor: pointer;
+            font-size: .82em;
+            font-weight: 600;
+            transition: all .3s;
+            font-family: inherit
+        }
+
+        .g-opts button:hover:not(:disabled) {
+            border-color: var(--naranja)
+        }
+
+        .g-opts button.ok {
+            background: #e6f9ee;
+            border-color: #2d8659;
+            color: #2d8659
+        }
+
+        .g-opts button.no {
+            background: #fde8e8;
+            border-color: var(--rojo);
+            color: var(--rojo)
+        }
+
+        .g-fb {
+            font-size: .82em;
+            margin-top: 6px;
+            min-height: 18px;
+            font-weight: 600
+        }
+
+        .meta-list {
+            list-style: none;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left
+        }
+
+        .meta-list li {
+            padding: 14px 18px;
+            margin: 10px 0;
+            background: var(--blanco);
+            border-radius: 14px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .06);
+            font-size: 1.05em;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .meta-list li .ic {
+            font-size: 1.5em
+        }
+
+        .side-by-side {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 14px auto;
+            max-width: 750px
+        }
+
+        .verif-box {
+            background: #e6f9ee;
+            border: 2px solid #b2e4c8;
+            border-radius: 12px;
+            padding: 12px 18px;
+            margin: 10px auto;
+            max-width: 560px;
+            font-size: .95em;
+            color: #1a6b3a;
+            text-align: center
+        }
+
+        .anim-float {
+            animation: floaty 3s ease-in-out infinite
+        }
+
+        @keyframes floaty {
+
+            0%,
+            100% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+
+        .anim-pulse {
+            animation: pulse 2s ease-in-out infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1)
+            }
+
+            50% {
+                transform: scale(1.04)
+            }
+        }
+
+        @media(max-width:700px) {
+            .slide {
+                padding: 24px 50px
+            }
+
+            h1 {
+                font-size: 1.6em
+            }
+
+            h2 {
+                font-size: 1.3em
+            }
+
+            .nav-arrow {
+                width: 42px;
+                height: 42px;
+                font-size: 18px
+            }
+
+            .nav-left {
+                left: 6px
+            }
+
+            .nav-right {
+                right: 6px
+            }
+
+            .g-grid {
+                grid-template-columns: 1fr
+            }
+
+            .side-by-side {
+                flex-direction: column;
+                align-items: center
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="pres" id="pres">
+
+        <!-- S0: Portada -->
+        <div class="slide active">
+            <div class="card"
+                style="background:linear-gradient(135deg,var(--azul),#1a6b8a);color:#fff;text-align:center;padding:44px">
+                <div class="badge">Matemática · Tercero Básico · Lección 5</div>
+                <h1 style="color:#fff;margin-top:10px">Factorización de<br>Binomios y Trinomios</h1>
+                <svg viewBox="0 0 360 180" style="max-width:380px;margin:18px auto 10px;display:block">
+                    <rect x="10" y="10" width="340" height="160" rx="16" fill="rgba(255,255,255,.06)" />
+                    <!-- Binomios -->
+                    <text x="180" y="40" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="12"
+                        font-weight="600">BINOMIOS</text>
+                    <text x="110" y="68" text-anchor="middle" fill="#f7be00" font-size="18" font-weight="700">x² −
+                        25</text>
+                    <text x="275" y="68" text-anchor="middle" fill="#f7be00" font-size="18" font-weight="700">x³ −
+                        8</text>
+                    <!-- Trinomios -->
+                    <text x="180" y="96" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="12"
+                        font-weight="600">TRINOMIOS</text>
+                    <text x="90" y="124" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="16"
+                        font-weight="600">x² + 10x + 25</text>
+                    <text x="285" y="124" text-anchor="middle" fill="rgba(255,255,255,.85)" font-size="16"
+                        font-weight="600">2x² + 7x + 3</text>
+                    <!-- Footer -->
+                    <text x="180" y="158" text-anchor="middle" fill="rgba(255,255,255,.25)" font-size="12">Identificar ·
+                        Descomponer · Factorizar</text>
+                </svg>
+                <p style="color:rgba(255,255,255,.9);font-size:1.1em;margin-top:12px">
+                    "Factorizar es descomponer para comprender<br>
+                    <strong>mejor las expresiones algebraicas."</strong> 🔢
+                </p>
+            </div>
+        </div>
+
+        <!-- S1: Objetivos -->
+        <div class="slide">
+            <span class="emoji-big anim-float">🎯</span>
+            <h2>Objetivos de Aprendizaje</h2>
+            <ul class="obj-list">
+                <li>✅ Aplicar <strong>diferencia de cuadrados</strong>.</li>
+                <li>✅ Aplicar <strong>suma y diferencia de cubos</strong>.</li>
+                <li>✅ Factorizar <strong>trinomios cuadrados perfectos</strong> (TCP).</li>
+                <li>✅ Factorizar trinomios de la forma <strong>x² + bx + c</strong>.</li>
+                <li>✅ Factorizar trinomios de la forma <strong>ax² + bx + c</strong>.</li>
+            </ul>
+        </div>
+
+        <!-- S2: Conocimientos previos -->
+        <div class="slide">
+            <span class="emoji-big anim-float">🧠</span>
+            <h2>Activación de Conocimientos Previos</h2>
+            <div class="card" style="text-align:left">
+                <h3>Reflexiona:</h3>
+                <ul class="obj-list" style="margin-top:10px">
+                    <li>🔹 ¿Qué significa <strong>factorizar</strong>?</li>
+                    <li>🔹 ¿Qué es un <strong>factor común</strong>?</li>
+                    <li>🔹 ¿Qué significa <strong>"producto notable"</strong>?</li>
+                </ul>
+                <div style="margin-top:20px;text-align:center">
+                    <div class="formula-box" style="font-size:1.1em;max-width:500px">
+                        <span style="font-size:.8em;color:var(--naranja)">Recordatorio: Factor común</span><br>
+                        6x² + 9x = <strong>3x</strong>(2x + 3)
+                    </div>
+                    <p style="margin-top:12px;color:var(--naranja);font-weight:600;font-size:.95em">
+                        En la lección anterior dominaste el factor común.<br>
+                        Ahora exploraremos métodos más avanzados.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- S3: Diferencia de cuadrados -->
+        <div class="slide">
+            <h2>🔹 Diferencia de Cuadrados</h2>
+            <div class="card">
+                <div class="formula-box">
+                    a² − b² = (a − b)(a + b)
+                </div>
+                <div style="margin:14px auto;max-width:550px;text-align:left">
+                    <p style="text-align:left;font-size:.95em;color:#555;margin-bottom:12px">
+                        <strong>¿Cómo reconocerlo?</strong> Dos términos, ambos cuadrados perfectos, separados por un
+                        signo
+                        negativo.
+                    </p>
+                    <h3>Ejemplo: &nbsp; x² − 16</h3>
+                    <div class="step-box"><span class="step-num">1</span> Identificar cuadrados perfectos:<br>
+                        <span style="margin-left:44px">x² = (x)² &nbsp;&nbsp;y&nbsp;&nbsp; 16 = (4)²</span>
+                    </div>
+                    <div class="step-box"><span class="step-num">2</span> Aplicar fórmula:<br>
+                        <span style="margin-left:44px;font-weight:700;color:var(--azul)">
+                            x² − 16 = (x − 4)(x + 4)
+                        </span>
+                    </div>
+                </div>
+                <div class="verif-box">
+                    <strong>✓ Verificación:</strong> (x − 4)(x + 4) = x² + 4x − 4x − 16 = x² − 16 ✔
+                </div>
+            </div>
+        </div>
+
+        <!-- S4: Suma y diferencia de cubos -->
+        <div class="slide">
+            <h2>🔹 Suma y Diferencia de Cubos</h2>
+            <div class="card">
+                <div class="side-by-side" style="margin-bottom:12px">
+                    <div class="formula-box" style="flex:1;min-width:240px;font-size:1.1em">
+                        <span style="font-size:.75em;color:var(--naranja)">Suma de cubos</span><br>
+                        a³ + b³ = (a + b)(a² − ab + b²)
+                    </div>
+                    <div class="formula-box" style="flex:1;min-width:240px;font-size:1.1em">
+                        <span style="font-size:.75em;color:var(--rojo)">Diferencia de cubos</span><br>
+                        a³ − b³ = (a − b)(a² + ab + b²)
+                    </div>
+                </div>
+                <div style="max-width:580px;margin:0 auto;text-align:left">
+                    <p style="text-align:left;font-size:.95em;color:#555;margin-bottom:12px">
+                        <strong>¿Cómo reconocerlo?</strong> Dos términos, ambos cubos perfectos, unidos por suma o
+                        resta.
+                    </p>
+                    <h3>Ejemplo 1: &nbsp; x³ − 8</h3>
+                    <div class="step-box"><span class="step-num">1</span> Identificar cubos perfectos:<br>
+                        <span style="margin-left:44px">x³ = (x)³ &nbsp;&nbsp;y&nbsp;&nbsp; 8 = (2)³</span>
+                    </div>
+                    <div class="step-box"><span class="step-num">2</span> Aplicar fórmula (diferencia):<br>
+                        <span style="margin-left:44px;font-weight:700;color:var(--azul)">
+                            (x − 2)(x² + 2x + 4)
+                        </span>
+                    </div>
+                    <h3 style="margin-top:16px">Ejemplo 2: &nbsp; 27y³ + 1</h3>
+                    <div class="step-box"><span class="step-num">1</span> Cubos perfectos:<br>
+                        <span style="margin-left:44px">27y³ = (3y)³ &nbsp;&nbsp;y&nbsp;&nbsp; 1 = (1)³</span>
+                    </div>
+                    <div class="step-box"><span class="step-num">2</span> Aplicar fórmula (suma):<br>
+                        <span style="margin-left:44px;font-weight:700;color:var(--azul)">
+                            (3y + 1)(9y² − 3y + 1)
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S5: Trinomio Cuadrado Perfecto -->
+        <div class="slide">
+            <h2>🔹 Trinomio Cuadrado Perfecto (TCP)</h2>
+            <div class="card">
+                <div class="side-by-side" style="margin-bottom:10px">
+                    <div class="formula-box" style="flex:1;min-width:240px;font-size:1.05em">
+                        a² + 2ab + b² = (a + b)²
+                    </div>
+                    <div class="formula-box" style="flex:1;min-width:240px;font-size:1.05em">
+                        a² − 2ab + b² = (a − b)²
+                    </div>
+                </div>
+                <div style="max-width:580px;margin:0 auto;text-align:left">
+                    <p style="text-align:left;font-size:.9em;color:#555;margin-bottom:10px">
+                        <strong>¿Cómo identificarlo?</strong> Primer y último término son cuadrados perfectos; el
+                        término central es el doble producto de sus raíces.
+                    </p>
+                    <h3>Ejemplo: &nbsp; x² + 10x + 25</h3>
+                    <div class="step-box"><span class="step-num">1</span> √x² = <strong>x</strong></div>
+                    <div class="step-box"><span class="step-num">2</span> √25 = <strong>5</strong></div>
+                    <div class="step-box"><span class="step-num">3</span> Verificar término central:
+                        2(x)(5) = <strong>10x</strong> ✔
+                    </div>
+                    <div class="step-box" style="border-left-color:var(--verde)">
+                        <span class="step-num" style="background:var(--verde)">✓</span>
+                        <strong style="color:var(--azul);font-size:1.1em">x² + 10x + 25 = (x + 5)²</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S6: Trinomio x²+bx+c -->
+        <div class="slide">
+            <h2>🔹 Trinomio de la forma x² + bx + c</h2>
+            <div class="card">
+                <div class="formula-box" style="font-size:1.1em">
+                    Buscar dos números <strong>p</strong> y <strong>q</strong> tales que:<br>
+                    <span style="font-size:.85em">p · q = c &nbsp;&nbsp;&nbsp; y &nbsp;&nbsp;&nbsp; p + q = b</span>
+                </div>
+                <div style="max-width:580px;margin:12px auto 0;text-align:left">
+                    <p style="text-align:left;font-size:.9em;color:#555;margin-bottom:10px">
+                        <strong>¿Cómo identificarlo?</strong> Trinomio donde el coeficiente de x² es 1. Buscar dos
+                        números cuyo producto sea c y cuya suma sea b.
+                    </p>
+                    <h3>Ejemplo: &nbsp; x² + 7x + 10</h3>
+                    <div class="step-box"><span class="step-num">1</span> Buscar dos números que:<br>
+                        <span style="margin-left:44px">Multipliquen <strong>10</strong> &nbsp; y &nbsp; Sumen
+                            <strong>7</strong></span>
+                    </div>
+                    <div class="step-box"><span class="step-num">2</span> Los números son <strong>5</strong> y
+                        <strong>2</strong><br>
+                        <span style="margin-left:44px;font-size:.9em;color:#555">5 × 2 = 10 ✔ &nbsp;&nbsp; 5 + 2 = 7
+                            ✔</span>
+                    </div>
+                    <div class="step-box" style="border-left-color:var(--verde)">
+                        <span class="step-num" style="background:var(--verde)">✓</span>
+                        <strong style="color:var(--azul);font-size:1.1em">x² + 7x + 10 = (x + 5)(x + 2)</strong>
+                    </div>
+                </div>
+                <div class="verif-box">
+                    <strong>✓ Verificación:</strong> (x + 5)(x + 2) = x² + 2x + 5x + 10 = x² + 7x + 10 ✔
+                </div>
+            </div>
+        </div>
+
+        <!-- S7: Trinomio ax²+bx+c -->
+        <div class="slide">
+            <h2>🔹 Trinomio de la forma ax² + bx + c</h2>
+            <div class="card">
+                <p style="font-size:.95em;color:#555;margin-bottom:10px">
+                    <strong>Método AC (descomposición del término medio)</strong>
+                </p>
+                <div style="max-width:600px;margin:0 auto;text-align:left">
+                    <p style="text-align:left;font-size:.9em;color:#555;margin-bottom:10px">
+                        <strong>¿Cómo identificarlo?</strong> Trinomio donde el coeficiente de x² es diferente de 1. Se
+                        usa el método de descomposición del término medio.
+                    </p>
+                    <h3>Ejemplo: &nbsp; 2x² + 7x + 3</h3>
+                    <div class="step-box"><span class="step-num">1</span> Multiplicar a · c:<br>
+                        <span style="margin-left:44px">2 · 3 = <strong>6</strong></span>
+                    </div>
+                    <div class="step-box"><span class="step-num">2</span> Buscar números que multipliquen
+                        <strong>6</strong> y sumen <strong>7</strong>:<br>
+                        <span style="margin-left:44px"><strong>6</strong> y <strong>1</strong> &nbsp;(6 × 1 = 6 ✔,
+                            &nbsp; 6 + 1 = 7 ✔)</span>
+                    </div>
+                    <div class="step-box"><span class="step-num">3</span> Reescribir término medio:<br>
+                        <span style="margin-left:44px;font-weight:700;color:var(--azul)">2x² + 6x + x + 3</span>
+                    </div>
+                    <div class="step-box"><span class="step-num">4</span> Agrupar:<br>
+                        <span style="margin-left:44px;font-weight:700;color:var(--azul)">(2x² + 6x) + (x + 3)</span>
+                    </div>
+                    <div class="step-box"><span class="step-num">5</span> Factor común por agrupación:<br>
+                        <span style="margin-left:44px;font-weight:700;color:var(--azul)">2x(x + 3) + 1(x + 3)</span>
+                    </div>
+                    <div class="step-box" style="border-left-color:var(--verde)">
+                        <span class="step-num" style="background:var(--verde)">✓</span>
+                        <strong style="color:var(--azul);font-size:1.1em">2x² + 7x + 3 = (2x + 1)(x + 3)</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- S8: Actividad - Clasificar expresiones -->
+        <div class="slide">
+            <span class="emoji-big">📝</span>
+            <h2>Actividad: Clasifica la Expresión</h2>
+            <p style="font-size:.95em;color:#555;margin-bottom:14px">¿Qué método de factorización corresponde a cada
+                expresión?</p>
+            <div class="g-grid" id="classifyGrid"></div>
+        </div>
+
+        <!-- S9: Detective de Factores (parte 1) -->
+        <div class="slide">
+            <span class="emoji-big anim-float">🔍</span>
+            <h2>Detective de Factores (1/2)</h2>
+            <p style="font-size:.95em;color:#555;margin-bottom:14px">Identifica el método correcto y luego selecciona
+                la factorización.</p>
+            <div class="qbox" id="detectiveBox1"></div>
+        </div>
+
+        <!-- S10: Detective de Factores (parte 2) -->
+        <div class="slide">
+            <span class="emoji-big anim-float">🔍</span>
+            <h2>Detective de Factores (2/2)</h2>
+            <p style="font-size:.95em;color:#555;margin-bottom:14px">Identifica el método correcto y luego selecciona
+                la factorización.</p>
+            <div class="qbox" id="detectiveBox2"></div>
+        </div>
+
+        <!-- S10: Aplicación práctica -->
+        <div class="slide">
+            <span class="emoji-big anim-float">💡</span>
+            <h2>Aplicación Práctica</h2>
+            <div class="card">
+                <h3 style="text-align:center">Resuelve la ecuación factorizando:</h3>
+                <div class="formula-box" style="font-size:1.3em">
+                    x² − 5x + 6 = 0
+                </div>
+                <p style="font-size:.9em;color:#555;margin-bottom:10px">Factoriza el lado izquierdo y encuentra los
+                    valores de x.</p>
+                <div class="qbox" id="appBox"></div>
+            </div>
+        </div>
+
+        <!-- S12: Repaso final (1/2) -->
+        <div class="slide">
+            <span class="emoji-big">🔁</span>
+            <h2>Repaso Final (1/2)</h2>
+            <p style="font-size:.95em;color:#555;margin-bottom:14px">Resuelve cada factorización.</p>
+            <div class="qbox" id="reviewBox1"></div>
+        </div>
+
+        <!-- S13: Repaso final (2/2) -->
+        <div class="slide">
+            <span class="emoji-big">🔁</span>
+            <h2>Repaso Final (2/2)</h2>
+            <p style="font-size:.95em;color:#555;margin-bottom:14px">Resuelve cada factorización.</p>
+            <div class="qbox" id="reviewBox2"></div>
+        </div>
+
+        <!-- S12: Metacognición -->
+        <div class="slide">
+            <span class="emoji-big anim-float">🪞</span>
+            <h2>Metacognición</h2>
+            <ul class="meta-list">
+                <li><span class="ic">🤔</span> ¿Qué método de factorización me resulta más sencillo?</li>
+                <li><span class="ic">📖</span> ¿Cuál requiere más práctica?</li>
+                <li><span class="ic">🔄</span> ¿Qué pasos debo revisar cuando me equivoco?</li>
+                <li><span class="ic">🧩</span> ¿Puedo identificar rápidamente el tipo de expresión antes de factorizar?
+                </li>
+            </ul>
+            <p style="margin-top:18px;color:var(--naranja);font-weight:600">
+                Reflexionar sobre tu proceso es parte esencial del aprendizaje.
+            </p>
+        </div>
+
+        <!-- S13: Cierre -->
+        <div class="slide">
+            <div class="card anim-pulse"
+                style="background:linear-gradient(135deg,var(--azul),#1a6b8a);color:#fff;text-align:center;padding:44px">
+                <span style="font-size:4em;display:block;margin-bottom:14px">⭐</span>
+                <h1 style="color:#fff;font-size:2em">¡Ahora dominas los principales<br>métodos de factorización
+                    algebraica!</h1>
+                <p style="color:rgba(255,255,255,.9);font-size:1.1em;margin-top:16px">
+                    Has aprendido a factorizar por diferencia de cuadrados,<br>
+                    suma y diferencia de cubos, trinomio cuadrado perfecto,<br>
+                    y trinomios de la forma x² + bx + c &nbsp;y&nbsp; ax² + bx + c.
+                </p>
+                <div
+                    style="margin-top:24px;background:var(--naranja);display:inline-block;padding:12px 32px;border-radius:30px;font-weight:700;font-size:1.15em">
+                    COLEGIO ESCOLARIS &nbsp; ¡SIGUE ADELANTE!
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation -->
+    <button class="nav-arrow nav-left" id="prevBtn" disabled>&#10094;</button>
+    <button class="nav-arrow nav-right" id="nextBtn">&#10095;</button>
+    <div class="progress-bar" id="progBar"></div>
+    <div class="slide-num" id="slideNum"></div>
+
+    <script>
+        (function () {
+            /* ========== NAVIGATION ========== */
+            var slides = document.querySelectorAll('.slide');
+            var total = slides.length;
+            var cur = 0;
+            var prevBtn = document.getElementById('prevBtn');
+            var nextBtn = document.getElementById('nextBtn');
+            var progBar = document.getElementById('progBar');
+            var slideNum = document.getElementById('slideNum');
+
+            function updateUI() {
+                prevBtn.disabled = (cur === 0);
+                nextBtn.disabled = (cur === total - 1);
+                progBar.style.width = ((cur + 1) / total * 100) + '%';
+                slideNum.textContent = (cur + 1) + ' / ' + total;
+            }
+
+            function go(n) {
+                if (n < 0 || n >= total || n === cur) return;
+                var direction = n > cur ? 'exit-left' : '';
+                slides[cur].classList.remove('active');
+                if (direction) {
+                    slides[cur].classList.add(direction);
+                }
+                cur = n;
+                for (var i = 0; i < total; i++) {
+                    slides[i].classList.remove('active', 'exit-left');
+                }
+                slides[cur].classList.add('active');
+                slides[cur].scrollTop = 0;
+                updateUI();
+            }
+
+            prevBtn.addEventListener('click', function () { go(cur - 1); });
+            nextBtn.addEventListener('click', function () { go(cur + 1); });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowRight') go(cur + 1);
+                if (e.key === 'ArrowLeft') go(cur - 1);
+            });
+
+            // Initialize
+            updateUI();
+
+            /* ========== HELPER ========== */
+            function mkEl(tag, cls, html) {
+                var el = document.createElement(tag);
+                if (cls) el.className = cls;
+                if (html) el.innerHTML = html;
+                return el;
+            }
+
+            /* ========== S8: CLASSIFY ACTIVITY ========== */
+            var classifyItems = [
+                { expr: 'x² − 25', method: 'Diferencia de cuadrados', options: ['Diferencia de cuadrados', 'TCP', 'Suma de cubos', 'x² + bx + c'] },
+                { expr: '8x³ + 27', method: 'Suma de cubos', options: ['Diferencia de cuadrados', 'Suma de cubos', 'TCP', 'ax² + bx + c'] },
+                { expr: 'x² − 6x + 9', method: 'TCP', options: ['TCP', 'x² + bx + c', 'Diferencia de cuadrados', 'Diferencia de cubos'] },
+                { expr: 'x² + 3x − 10', method: 'x² + bx + c', options: ['x² + bx + c', 'TCP', 'ax² + bx + c', 'Diferencia de cuadrados'] },
+                { expr: '3x² + 11x + 6', method: 'ax² + bx + c', options: ['ax² + bx + c', 'TCP', 'x² + bx + c', 'Suma de cubos'] },
+                { expr: 'x³ − 64', method: 'Diferencia de cubos', options: ['Diferencia de cubos', 'Diferencia de cuadrados', 'TCP', 'ax² + bx + c'] }
+            ];
+            var classifyGrid = document.getElementById('classifyGrid');
+            classifyItems.forEach(function (item) {
+                var card = mkEl('div', 'g-card');
+                var vis = mkEl('div', 'g-visual', item.expr);
+                var opts = mkEl('div', 'g-opts');
+                var fb = mkEl('div', 'g-fb');
+
+                item.options.forEach(function (opt) {
+                    var btn = document.createElement('button');
+                    btn.textContent = opt;
+                    btn.addEventListener('click', function () {
+                        var btns = opts.querySelectorAll('button');
+                        if (opt === item.method) {
+                            for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
+                            btn.classList.add('ok');
+                            fb.innerHTML = '✅ ¡Correcto!';
+                            fb.style.color = '#2d8659';
+                        } else {
+                            btn.classList.add('no');
+                            fb.innerHTML = '❌ El método es: <strong>' + item.method + '</strong>';
+                            fb.style.color = '#993921';
+                            setTimeout(function () {
+                                for (var i = 0; i < btns.length; i++) {
+                                    btns[i].disabled = false;
+                                    btns[i].classList.remove('no');
+                                }
+                                fb.innerHTML = '';
+                            }, 2200);
+                        }
+                    });
+                    opts.appendChild(btn);
+                });
+                card.appendChild(vis);
+                card.appendChild(opts);
+                card.appendChild(fb);
+                classifyGrid.appendChild(card);
+            });
+
+            /* ========== S9-S10: DETECTIVE DE FACTORES (2 slides) ========== */
+            var detectiveSlide1 = [
+                {
+                    expr: '4x² − 49',
+                    methodA: 'Diferencia de cuadrados',
+                    methodOpts: ['Diferencia de cuadrados', 'TCP', 'Suma de cubos'],
+                    factorA: '(2x − 7)(2x + 7)',
+                    factorOpts: ['(2x − 7)(2x + 7)', '(4x − 7)(x + 7)', '(2x − 7)²']
+                },
+                {
+                    expr: 'x² − 14x + 49',
+                    methodA: 'TCP',
+                    methodOpts: ['TCP', 'x² + bx + c', 'Diferencia de cuadrados'],
+                    factorA: '(x − 7)²',
+                    factorOpts: ['(x − 7)²', '(x + 7)²', '(x − 7)(x + 7)']
+                }
+            ];
+            var detectiveSlide2 = [
+                {
+                    expr: 'x² − x − 12',
+                    methodA: 'x² + bx + c',
+                    methodOpts: ['x² + bx + c', 'TCP', 'ax² + bx + c'],
+                    factorA: '(x − 4)(x + 3)',
+                    factorOpts: ['(x − 4)(x + 3)', '(x + 4)(x − 3)', '(x − 6)(x + 2)']
+                },
+                {
+                    expr: '3x² + 10x + 8',
+                    methodA: 'ax² + bx + c',
+                    methodOpts: ['ax² + bx + c', 'TCP', 'x² + bx + c'],
+                    factorA: '(3x + 4)(x + 2)',
+                    factorOpts: ['(3x + 4)(x + 2)', '(3x + 2)(x + 4)', '(3x + 8)(x + 1)']
+                }
+            ];
+
+            function buildDetective(items, container) {
+                items.forEach(function (item) {
+                    var qi = mkEl('div', 'q-item');
+                    qi.innerHTML = '<div class="q-text">🔍 ' + item.expr + '</div>';
+                    var p1Label = mkEl('p', '', '<strong style="color:var(--naranja);font-size:.9em">¿Qué método usarías?</strong>');
+                    var opts1 = mkEl('div', 'q-opts');
+                    var fb1 = mkEl('div', 'q-fb');
+                    var p2Wrap = mkEl('div', '');
+                    p2Wrap.style.display = 'none';
+                    var p2Label = mkEl('p', '', '<strong style="color:var(--naranja);font-size:.9em;margin-top:12px;display:block">¿Cuál es la factorización?</strong>');
+                    var opts2 = mkEl('div', 'q-opts');
+                    var fb2 = mkEl('div', 'q-fb');
+
+                    item.methodOpts.forEach(function (opt) {
+                        var btn = mkEl('button', 'q-btn', opt);
+                        btn.addEventListener('click', function () {
+                            var btns = opts1.querySelectorAll('button');
+                            if (opt === item.methodA) {
+                                for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
+                                btn.classList.add('ok');
+                                fb1.className = 'q-fb show good';
+                                fb1.textContent = '✅ ¡Correcto! Ahora factoriza:';
+                                p2Wrap.style.display = 'block';
+                            } else {
+                                btn.classList.add('no');
+                                fb1.className = 'q-fb show bad';
+                                fb1.textContent = '❌ Incorrecto. Intenta de nuevo.';
+                                setTimeout(function () {
+                                    for (var i = 0; i < btns.length; i++) {
+                                        btns[i].disabled = false;
+                                        btns[i].classList.remove('no');
+                                    }
+                                    fb1.className = 'q-fb';
+                                }, 1800);
+                            }
+                        });
+                        opts1.appendChild(btn);
+                    });
+
+                    item.factorOpts.forEach(function (opt) {
+                        var btn = mkEl('button', 'q-btn', opt);
+                        btn.addEventListener('click', function () {
+                            var btns = opts2.querySelectorAll('button');
+                            if (opt === item.factorA) {
+                                for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
+                                btn.classList.add('ok');
+                                fb2.className = 'q-fb show good';
+                                fb2.textContent = '✅ ¡Excelente! Factorización correcta.';
+                            } else {
+                                btn.classList.add('no');
+                                fb2.className = 'q-fb show bad';
+                                fb2.innerHTML = '❌ La respuesta correcta es: <strong>' + item.factorA + '</strong>';
+                                setTimeout(function () {
+                                    for (var i = 0; i < btns.length; i++) {
+                                        btns[i].disabled = false;
+                                        btns[i].classList.remove('no');
+                                    }
+                                    fb2.className = 'q-fb';
+                                }, 2500);
+                            }
+                        });
+                        opts2.appendChild(btn);
+                    });
+
+                    p2Wrap.appendChild(p2Label);
+                    p2Wrap.appendChild(opts2);
+                    p2Wrap.appendChild(fb2);
+                    qi.appendChild(p1Label);
+                    qi.appendChild(opts1);
+                    qi.appendChild(fb1);
+                    qi.appendChild(p2Wrap);
+                    container.appendChild(qi);
+                });
+            }
+            buildDetective(detectiveSlide1, document.getElementById('detectiveBox1'));
+            buildDetective(detectiveSlide2, document.getElementById('detectiveBox2'));
+
+            /* ========== S10: APLICACIÓN PRÁCTICA ========== */
+            (function () {
+                var appBox = document.getElementById('appBox');
+                var appSteps = [
+                    {
+                        q: 'Paso 1: Factoriza x² − 5x + 6',
+                        a: '(x − 2)(x − 3)',
+                        opts: ['(x − 2)(x − 3)', '(x + 2)(x − 3)', '(x − 1)(x − 6)'],
+                        fb_ok: '✅ ¡Correcto! (−2)(−3) = 6 y (−2)+(−3) = −5',
+                        fb_bad: '❌ Busca dos números que multipliquen 6 y sumen −5.'
+                    },
+                    {
+                        q: 'Paso 2: Si (x − 2)(x − 3) = 0, ¿cuáles son los valores de x?',
+                        a: 'x = 2 y x = 3',
+                        opts: ['x = 2 y x = 3', 'x = −2 y x = −3', 'x = 2 y x = −3'],
+                        fb_ok: '✅ ¡Correcto! Si un factor vale 0, el producto vale 0.',
+                        fb_bad: '❌ Si (x − 2) = 0, entonces x = 2. Si (x − 3) = 0, entonces x = 3.'
+                    }
+                ];
+                var appStep = 0;
+
+                function showAppStep(idx) {
+                    if (idx >= appSteps.length) {
+                        appBox.innerHTML = '<div class="verif-box" style="margin-top:16px"><strong>🎉 ¡Problema resuelto!</strong><br>x² − 5x + 6 = 0 → (x − 2)(x − 3) = 0 → x = 2 o x = 3</div>';
+                        return;
+                    }
+                    appBox.innerHTML = '';
+                    var s = appSteps[idx];
+                    var qi = mkEl('div', 'q-item');
+                    qi.innerHTML = '<div class="q-text">' + s.q + '</div>';
+                    var opts = mkEl('div', 'q-opts');
+                    var fb = mkEl('div', 'q-fb');
+
+                    s.opts.forEach(function (opt) {
+                        var btn = mkEl('button', 'q-btn', opt);
+                        btn.addEventListener('click', function () {
+                            var btns = opts.querySelectorAll('button');
+                            for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
+                            if (opt === s.a) {
+                                btn.classList.add('ok');
+                                fb.className = 'q-fb show good';
+                                fb.textContent = s.fb_ok;
+                                appStep++;
+                                setTimeout(function () { showAppStep(appStep); }, 1800);
+                            } else {
+                                btn.classList.add('no');
+                                fb.className = 'q-fb show bad';
+                                fb.textContent = s.fb_bad;
+                                setTimeout(function () {
+                                    for (var i = 0; i < btns.length; i++) {
+                                        btns[i].disabled = false;
+                                        btns[i].classList.remove('no');
+                                    }
+                                    fb.className = 'q-fb';
+                                }, 2200);
+                            }
+                        });
+                        opts.appendChild(btn);
+                    });
+                    qi.appendChild(opts);
+                    qi.appendChild(fb);
+                    appBox.appendChild(qi);
+                }
+                showAppStep(0);
+            })();
+
+            /* ========== S12-S13: REPASO FINAL (2 slides) ========== */
+            var reviewSlide1 = [
+                {
+                    expr: '9x² − 1',
+                    type: 'Diferencia de cuadrados',
+                    a: '(3x − 1)(3x + 1)',
+                    opts: ['(3x − 1)(3x + 1)', '(9x − 1)(x + 1)', '(3x − 1)²'],
+                    fb: '9x² = (3x)², 1 = (1)² → Diferencia de cuadrados.'
+                },
+                {
+                    expr: 'x³ + 125',
+                    type: 'Suma de cubos',
+                    a: '(x + 5)(x² − 5x + 25)',
+                    opts: ['(x + 5)(x² − 5x + 25)', '(x + 5)(x² + 5x + 25)', '(x − 5)(x² + 5x + 25)'],
+                    fb: 'x³ = (x)³, 125 = (5)³ → Suma de cubos: (a + b)(a² − ab + b²).'
+                },
+                {
+                    expr: 'x² + 8x + 16',
+                    type: 'TCP',
+                    a: '(x + 4)²',
+                    opts: ['(x + 4)²', '(x + 4)(x − 4)', '(x + 8)(x + 2)'],
+                    fb: '√x² = x, √16 = 4, 2(x)(4) = 8x ✔ → TCP.'
+                }
+            ];
+            var reviewSlide2 = [
+                {
+                    expr: 'x² − 5x + 6',
+                    type: 'x² + bx + c',
+                    a: '(x − 2)(x − 3)',
+                    opts: ['(x − 2)(x − 3)', '(x + 2)(x − 3)', '(x − 1)(x − 6)'],
+                    fb: '(−2)(−3) = 6 ✔, (−2) + (−3) = −5 ✔.'
+                },
+                {
+                    expr: '5x² + 13x + 6',
+                    type: 'ax² + bx + c',
+                    a: '(5x + 3)(x + 2)',
+                    opts: ['(5x + 3)(x + 2)', '(5x + 2)(x + 3)', '(5x + 6)(x + 1)'],
+                    fb: 'a·c = 30. Números: 10 y 3. → 5x(x+2) + 3(x+2) = (5x+3)(x+2).'
+                }
+            ];
+
+            function buildReview(items, container) {
+                items.forEach(function (item) {
+                    var qi = mkEl('div', 'q-item');
+                    qi.innerHTML = '<div class="q-text"><span style="font-size:.8em;color:var(--naranja)">' + item.type + '</span><br>' + item.expr + '</div>';
+                    var opts = mkEl('div', 'q-opts');
+                    var fb = mkEl('div', 'q-fb');
+                    var retry = mkEl('button', 'retry', '🔄 Reintentar');
+
+                    item.opts.forEach(function (opt) {
+                        var btn = mkEl('button', 'q-btn', opt);
+                        btn.addEventListener('click', function () {
+                            var btns = opts.querySelectorAll('button');
+                            for (var i = 0; i < btns.length; i++) btns[i].disabled = true;
+                            if (opt === item.a) {
+                                btn.classList.add('ok');
+                                fb.className = 'q-fb show good';
+                                fb.innerHTML = '✅ ¡Correcto! ' + item.fb;
+                            } else {
+                                btn.classList.add('no');
+                                fb.className = 'q-fb show bad';
+                                fb.innerHTML = '❌ Incorrecto. ' + item.fb;
+                                retry.style.display = 'block';
+                            }
+                        });
+                        opts.appendChild(btn);
+                    });
+
+                    retry.addEventListener('click', function () {
+                        var btns = opts.querySelectorAll('button');
+                        for (var i = 0; i < btns.length; i++) {
+                            btns[i].disabled = false;
+                            btns[i].classList.remove('ok', 'no');
+                        }
+                        fb.className = 'q-fb';
+                        retry.style.display = 'none';
+                    });
+
+                    qi.appendChild(opts);
+                    qi.appendChild(fb);
+                    qi.appendChild(retry);
+                    container.appendChild(qi);
+                });
+            }
+            buildReview(reviewSlide1, document.getElementById('reviewBox1'));
+            buildReview(reviewSlide2, document.getElementById('reviewBox2'));
+
+        })();
+    </script>
+</body>
+
+</html>
